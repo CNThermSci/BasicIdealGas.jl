@@ -3,7 +3,7 @@
 # Structure (type) definition
 # ---------------------------
 
-struct PropPair{ℙ <: FLOAT}
+struct PropPair{ℙ <: FLOAT} <: StateModel{ℙ}
     𝑃::ℙ                # kPa
     𝑇::ℙ                # K
     # Internal, validating constructors
