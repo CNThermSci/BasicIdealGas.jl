@@ -4,15 +4,15 @@
 # ---------------------------
 
 struct PropPair{ℙ <: FLOAT} <: StateModel{ℙ}
-    𝑃::ℙ                # kPa
-    𝑇::ℙ                # K
+    𝑃::Quantity{ℙ, dimension(u"kPa"), typeof(u"kPa")}
+    𝑇::Quantity{ℙ, dimension(u"K"), typeof(u"K")}
     # Internal, validating constructors
     function PropPair(
-            P::ℙ,
-            T::ℙ,
+            P::Quantity{ℙ, dimension(u"kPa"), typeof(u"kPa")},
+            T::Quantity{ℙ, dimension(u"K"), typeof(u"K")},
         ) where {ℙ <: FLOAT}
-        @assert(P > zero(ℙ), "P = $(P) ⩽ 0")
-        @assert(T > zero(ℙ), "T = $(T) ⩽ 0")
+        @assert(P.val > zero(ℙ), "P = $(P) ⩽ 0 kPa")
+        @assert(T.val > zero(ℙ), "T = $(T) ⩽ 0 K")
         return new{ℙ}(P, T)
     end
 end
