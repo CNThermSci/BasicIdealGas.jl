@@ -20,11 +20,11 @@ end
 # External constructors
 # ---------------------
 
-# Set type conversion / 1 indirection
+# Set precision conversion / 1 indirection
 PropPair{ℙ}(
-    P::Real,
-    T::Real,
-) where {ℙ} = PropPair(ℙ.((P, T))...)
+    P::Union{Real, PRES} = defP(ℙ),
+    T::Union{Real, TEMP} = defT(ℙ),
+) where {ℙ} = PropPair(ℙ.((P, T))...) # TODO: scalar case
 
 # Ideal gas model type conversion / 2 indirections
 function PropPair(
