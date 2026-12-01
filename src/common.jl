@@ -21,6 +21,12 @@ Float16(x::Missing) = missing
 Float32(x::Missing) = missing
 Float64(x::Missing) = missing
 
+# Precision-parameterized default values
+# --------------------------------------
+
+defP(𝕋::Type{ℙ}) where {ℙ <: FLOAT} = 100 * one(𝕋) * u"kPa"
+defT(𝕋::Type{ℙ}) where {ℙ <: FLOAT} = uconvert(u"K", 25  * one(𝕋) * u"°C")
+
 # Type aliasing
 # -------------
 
