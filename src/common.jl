@@ -8,6 +8,10 @@ FLOAT = Base.IEEEFloat
 
 abstract type ThermModel{ℙ <: FLOAT} end
 
+abstract type SHeatModel{ℙ <: FLOAT} <: ThermModel{ℙ} end
+abstract type SubstModel{ℙ <: FLOAT} <: ThermModel{ℙ} end
+abstract type StateModel{ℙ <: FLOAT} <: ThermModel{ℙ} end
+
 # Precision conversion
 # --------------------
 
