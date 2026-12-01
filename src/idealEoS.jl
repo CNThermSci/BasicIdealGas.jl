@@ -3,7 +3,7 @@
 # Structure (type) definition
 # ---------------------------
 
-struct IdealGas{ℙ <: FLOAT} <: ThermModel{ℙ}
+struct IdealGas{ℙ <: FLOAT} <: SubstModel{ℙ}
     form::String            # formula
     name::String            # name
     hmod::SpecificHeat{ℙ}   # heat model
