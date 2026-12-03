@@ -24,7 +24,7 @@ end
 PropPair{ℙ}(
     P::Union{Real, PRES} = defP(ℙ),
     T::Union{Real, TEMP} = defT(ℙ),
-) where {ℙ} = PropPair(ℙ.((P, T))...) # TODO: scalar case
+) where {ℙ} = PropPair(ℙ.((PP(P), TT(T)))...)
 
 # Ideal gas model type conversion / 2 indirections
 function PropPair(
